@@ -1,0 +1,1009 @@
+<!doctype html>
+<html lang="en">
+ <head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Professional Portfolio</title>
+  <script src="/_sdk/element_sdk.js"></script>
+  <style>
+    body {
+      box-sizing: border-box;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html, body {
+      height: 100%;
+      width: 100%;
+    }
+
+    .portfolio-wrapper {
+      width: 100%;
+      min-height: 100%;
+      background: #0a0a0a;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      color: #ffffff;
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    .portfolio-wrapper::before {
+      content: '';
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: 
+        radial-gradient(circle at 20% 50%, rgba(102, 126, 234, 0.15) 0%, transparent 50%),
+        radial-gradient(circle at 80% 80%, rgba(118, 75, 162, 0.15) 0%, transparent 50%);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .nav-bar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      background: rgba(10, 10, 10, 0.8);
+      backdrop-filter: blur(20px);
+      padding: 1.5rem 3rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      z-index: 1000;
+      border-bottom: 1px solid rgba(102, 126, 234, 0.2);
+    }
+
+    .logo {
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: #ffffff;
+      text-shadow: 0 0 20px rgba(102, 126, 234, 0.5);
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 2rem;
+      list-style: none;
+    }
+
+    .nav-links a {
+      color: #ffffff;
+      text-decoration: none;
+      font-weight: 500;
+      transition: all 0.3s ease;
+      position: relative;
+    }
+
+    .nav-links a::after {
+      content: '';
+      position: absolute;
+      bottom: -5px;
+      left: 0;
+      width: 0;
+      height: 2px;
+      background: linear-gradient(90deg, #667eea, #764ba2);
+      transition: width 0.3s ease;
+    }
+
+    .nav-links a:hover::after {
+      width: 100%;
+    }
+
+    .nav-links a:hover {
+      color: #667eea;
+    }
+
+    .hero-section {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 8rem 3rem 4rem;
+      text-align: center;
+      position: relative;
+      z-index: 1;
+
+      overflow: hidden;
+    }
+
+    .hero-background-logo {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: auto;
+      height: auto;
+      max-width: 600px;
+      max-height: 600px;
+      filter: blur(5px);
+      opacity: 0.10;
+      z-index: 0;
+      pointer-events: none;
+    }
+
+    .hero-content {
+      max-width: 900px;
+      animation: fadeInUp 1s ease;
+      position: relative;
+      text-align: center;
+      margin-top: 2rem;
+      z-index: 2;
+      z-index: 2;
+
+    }
+
+    .logo-container {
+      display: flex;
+      justify-content: center;
+      margin-bottom: 2rem;
+    }
+
+    .animated-logo {
+      filter: drop-shadow(0 0 20px rgba(102, 126, 234, 0.6));
+      animation: float 3s ease-in-out infinite;
+    }
+
+    @keyframes float {
+      0%, 100% {
+        transform: translateY(0px);
+      }
+      50% {
+        transform: translateY(-10px);
+      }
+    }
+
+    @keyframes fadeInUp {
+      from {
+        opacity: 0;
+        transform: translateY(30px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .hero-name {
+      font-size: 5rem;
+      font-weight: 900;
+      margin-bottom: 2.2rem;
+      line-height: 1.1;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 50%, #f093fb 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      position: relative;
+      display: inline-block;
+      line-height: 1.1;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 50%, #f093fb 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      position: relative;
+      display: inline-block;
+    }
+
+    .hero-name::after {
+      content: '';
+      position: absolute;
+      bottom: -10px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 60%;
+      height: 4px;
+      background: linear-gradient(90deg, transparent, #667eea, #764ba2, transparent);
+      border-radius: 2px;
+    }
+
+    .hero-title {
+      font-size: 2.5rem;
+      font-weight: 300;
+      margin-bottom: 1.5rem;
+      margin-top: 2rem;
+      opacity: 0.9;
+      letter-spacing: 2px;
+    }
+
+    .hero-description {
+      font-size: 1.25rem;
+      opacity: 0.7;
+      margin-bottom: 3rem;
+      line-height: 1.8;
+      max-width: 600px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    .cta-button {
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      color: #ffffff;
+      padding: 1.2rem 3rem;
+      border: 2px solid rgba(102, 126, 234, 0.5);
+      border-radius: 50px;
+      font-size: 1.125rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.4s ease;
+      box-shadow: 0 10px 40px rgba(102, 126, 234, 0.3), 0 0 20px rgba(102, 126, 234, 0.2);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .cta-button::before {
+      content: '';
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: 0;
+      height: 0;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.2);
+      transform: translate(-50%, -50%);
+      transition: width 0.6s, height 0.6s;
+    }
+
+    .cta-button:hover::before {
+      width: 300px;
+      height: 300px;
+    }
+
+    .cta-button:hover {
+      transform: translateY(-3px) scale(1.05);
+      box-shadow: 0 20px 60px rgba(102, 126, 234, 0.5), 0 0 40px rgba(102, 126, 234, 0.4);
+      border-color: rgba(102, 126, 234, 0.8);
+    }
+
+    .section {
+      padding: 6rem 3rem;
+      background: rgba(20, 20, 20, 0.5);
+      color: #ffffff;
+      position: relative;
+      z-index: 1;
+      border-top: 1px solid rgba(102, 126, 234, 0.1);
+    }
+
+    .section:nth-child(even) {
+      background: rgba(10, 10, 10, 0.5);
+    }
+
+    .section-heading {
+      font-size: 3.5rem;
+      font-weight: 800;
+      text-align: center;
+      margin-bottom: 4rem;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      position: relative;
+      display: inline-block;
+      width: 100%;
+    }
+
+    .section-heading::after {
+      content: '';
+      position: absolute;
+      bottom: -15px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 100px;
+      height: 3px;
+      background: linear-gradient(90deg, transparent, #667eea, #764ba2, transparent);
+      border-radius: 2px;
+    }
+
+    .about-content {
+      max-width: 800px;
+      margin: 0 auto;
+      font-size: 1.25rem;
+      line-height: 1.8;
+      text-align: center;
+    }
+
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 2rem;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .project-card {
+      background: rgba(30, 30, 40, 0.6);
+      border-radius: 20px;
+      overflow: hidden;
+      box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
+      transition: all 0.4s ease;
+      cursor: pointer;
+      border: 1px solid rgba(102, 126, 234, 0.2);
+      backdrop-filter: blur(10px);
+      position: relative;
+    }
+
+    .project-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: linear-gradient(135deg, rgba(102, 126, 234, 0.1) 0%, rgba(118, 75, 162, 0.1) 100%);
+      opacity: 0;
+      transition: opacity 0.4s ease;
+    }
+
+    .project-card:hover::before {
+      opacity: 1;
+    }
+
+    .project-card:hover {
+      transform: translateY(-15px) scale(1.02);
+      box-shadow: 0 25px 60px rgba(102, 126, 234, 0.4), 0 0 40px rgba(102, 126, 234, 0.2);
+      border-color: rgba(102, 126, 234, 0.6);
+    }
+
+    .project-image {
+      width: 100%;
+      height: 240px;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 5rem;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .project-image::after {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: rgba(0, 0, 0, 0.2);
+      opacity: 0;
+      transition: opacity 0.4s ease;
+    }
+
+    .project-card:hover .project-image::after {
+      opacity: 1;
+    }
+
+    .project-content {
+      padding: 2rem;
+      position: relative;
+      z-index: 1;
+    }
+
+    .project-title {
+      font-size: 1.6rem;
+      font-weight: 700;
+      margin-bottom: 0.8rem;
+      color: #ffffff;
+    }
+
+    .project-description {
+      font-size: 1rem;
+      color: rgba(255, 255, 255, 0.7);
+      line-height: 1.6;
+    }
+
+    .more-projects-cta {
+      max-width: 520px;
+      margin: 0 auto;
+      padding: 2.5rem 2.25rem;
+      border-radius: 24px;
+      background:
+        radial-gradient(circle at top left, rgba(102, 126, 234, 0.25), transparent 55%),
+        linear-gradient(135deg, #0b1120, #020617);
+      border: 1px solid rgba(129, 140, 248, 0.55);
+      box-shadow: 0 20px 55px rgba(15, 23, 42, 0.85);
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .more-projects-cta::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at bottom right, rgba(244, 114, 182, 0.18), transparent 60%);
+      opacity: 0.9;
+      pointer-events: none;
+      mix-blend-mode: screen;
+    }
+
+    .more-projects-cta-inner {
+      position: relative;
+      z-index: 1;
+    }
+
+    .more-projects-cta-tag {
+      display: inline-flex;
+      padding: 0.25rem 0.9rem;
+      border-radius: 999px;
+      border: 1px solid rgba(191, 219, 254, 0.6);
+      font-size: 0.7rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      margin-bottom: 0.9rem;
+      opacity: 0.9;
+    }
+
+    .more-projects-cta-title {
+      font-size: 1.5rem;
+      margin-bottom: 0.7rem;
+      font-weight: 700;
+    }
+
+    .more-projects-cta-text {
+      font-size: 0.98rem;
+      opacity: 0.8;
+      margin-bottom: 1.7rem;
+      line-height: 1.6;
+    }
+
+    .more-projects-cta-button {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      padding: 0.9rem 1.8rem;
+      border-radius: 999px;
+      border: 1px solid rgba(191, 219, 254, 0.9);
+      background: radial-gradient(circle at top left, rgba(129, 140, 248, 0.9), rgba(56, 189, 248, 0.95));
+      color: #0b1120;
+      font-size: 0.95rem;
+      font-weight: 600;
+      text-decoration: none;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      box-shadow: 0 14px 35px rgba(59, 130, 246, 0.7);
+      transition: transform 0.18s ease, box-shadow 0.18s ease;
+    }
+
+    .more-projects-cta-button:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 20px 50px rgba(37, 99, 235, 0.9);
+    }
+
+    .more-projects-cta-arrow {
+      font-size: 1.1rem;
+    }
+
+    @media (max-width: 768px) {
+      .more-projects-cta {
+        padding: 2rem 1.6rem;
+      }
+
+      .more-projects-cta-title {
+        font-size: 1.25rem;
+      }
+
+      .more-projects-cta-text {
+        font-size: 0.9rem;
+      }
+    }
+
+    .contact-content {
+      max-width: 600px;
+      margin: 0 auto;
+      text-align: center;
+      padding: 3rem;
+      background: rgba(30, 30, 40, 0.4);
+      border-radius: 20px;
+      border: 1px solid rgba(102, 126, 234, 0.2);
+      backdrop-filter: blur(10px);
+    }
+
+    .contact-email {
+      font-size: 2rem;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      margin-bottom: 2.5rem;
+      font-weight: 700;
+      letter-spacing: 1px;
+    }
+
+    .brands-marquee {
+      overflow: hidden;
+      position: relative;
+      padding: 2rem 0;
+      mask-image: linear-gradient(to right, transparent, black 10%, black 90%, transparent);
+    }
+
+    .brands-track {
+      display: flex;
+      gap: 4rem;
+      animation: scroll 30s linear infinite;
+    }
+
+    @keyframes scroll {
+      0% {
+        transform: translateX(0);
+      }
+      100% {
+        transform: translateX(-50%);
+      }
+    }
+
+    .brand-logo {
+      flex-shrink: 0;
+      opacity: 0.6;
+      transition: opacity 0.3s ease;
+      color: #ffffff;
+    }
+
+    .brand-logo:hover {
+      opacity: 1;
+    }
+
+        .nav-logo-img {
+      height: 42px;
+      width: auto;
+      display: block;
+    }
+
+    .hero-logo-img {
+      width: 180px;
+      max-width: 60vw;
+      height: auto;
+      filter: drop-shadow(0 0 25px rgba(102, 126, 234, 0.7));
+      animation: float 3s ease-in-out infinite;
+    }
+
+    @media (max-width: 768px) {
+      .nav-bar {
+        padding: 1rem 1.5rem;
+      }
+
+      .nav-links {
+        gap: 1rem;
+      }
+
+      .hero-name {
+        font-size: 2.5rem;
+      }
+
+      .hero-title {
+        font-size: 1.5rem;
+      }
+
+      .hero-description {
+        font-size: 1rem;
+      }
+
+      .section-heading {
+        font-size: 2rem;
+      }
+
+      .projects-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .hero-background-logo {
+        width: 400px;
+        height: 400px;
+      }
+    }
+  .hero-canvas {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 0;
+      pointer-events: none;
+      filter: blur(2px);
+    }
+  </style>
+  <style>@view-transition { navigation: auto; }</style>
+  <script src="/_sdk/data_sdk.js" type="text/javascript"></script>
+  <script src="https://cdn.tailwindcss.com" type="text/javascript"></script>
+ </head>
+ <body>
+  <div class="portfolio-wrapper">
+   <nav class="nav-bar">
+    <div class="logo" id="logo">
+     <img src="https://res.cloudinary.com/dnpgopfh5/image/upload/v1764252747/D-logo-02_a4epw3.gif" alt="Dharmendra Pal Logo" class="nav-logo-img" style="filter: brightness(0) invert(1);" />
+    </div>
+    <ul class="nav-links">
+     <li><a href="#about">About</a></li>
+     <li><a href="#projects">Projects</a></li>
+     <li><a href="#more-projects">More Projects</a></li>
+     <li><a href="#brands">Brands</a></li>
+     <li><a href="#contact">Contact</a></li>
+    </ul>
+   </nav>
+   <section class="hero-section">
+    <canvas id="particleCanvas" class="hero-canvas"></canvas>
+    <canvas id="heroCanvas" class="hero-canvas"></canvas>
+    <div class="hero-content">
+     <div class="logo-container">
+     <img src="https://res.cloudinary.com/dnpgopfh5/image/upload/v1764252747/D-logo-02_a4epw3.gif" alt="Dharmendra Pal Personal Logo" class="hero-logo-img" />
+     </div>
+     <h1 class="hero-name" id="heroName">Dharmendra Pal</h1>
+     <h2 class="hero-title" id="heroTitle">Senior Motion Graphics Artist</h2>
+     <p class="hero-description" id="heroDescription">Creating captivating visual stories through motion design for 9+ years.</p>
+     <button class="cta-button" id="ctaButton">View My Work</button>
+    </div>
+   </section>
+   <section class="section" id="about" style="background: url('https://res.cloudinary.com/dnpgopfh5/image/upload/v1764396537/Screenshot_2025-11-27_at_8.22.25_PM_copy_p8bs76.png') right top / cover no-repeat; width:100%;">
+    <h2 class="section-heading" id="aboutHeading">About Me</h2>
+    <div class="about-content" id="aboutText" style="text-align:center;">
+     I’m a Senior Motion Graphic Designer with 9+ years of experience crafting modern, high-impact visuals across motion graphics, UI animation, graphic design, and videography. I specialise in creating sharp, clean, and engaging motion content—combining strong design sense with smooth timing, typography, and storytelling.<br><br>
+     My work focuses on delivering visually powerful animations that feel fresh, fast, and purpose-driven, with an end-to-end approach from concept and design to animation, editing, and final delivery.
+    </div>
+   </section>
+   <section class="section" id="projects">
+    <h2 class="section-heading" id="projectsHeading">Services</h2>
+    <div class="projects-grid">
+     <div class="project-card">
+      <div class="project-image"><img src="https://res-console.cloudinary.com/dnpgopfh5/thumbnails/v1/image/upload/v1764398946/bW90aW9uLWdyYXBoaWNfaXl5d3U2/drilldown" style="width:70px;height:70px;object-fit:contain;" /></div>
+      <div class="project-content">
+       <h3 class="project-title">Motion Graphics & 2D Animation</h3>
+       <p class="project-description">Dynamic, clean, and engaging animations for campaigns, brands, and digital platforms.</p>
+      </div>
+     </div>
+     <div class="project-card">
+      <div class="project-image"><img src="https://res-console.cloudinary.com/dnpgopfh5/thumbnails/v1/image/upload/v1764398946/bGV0dGVyLXRfdHBmd3Jj/drilldown" style="width:70px;height:70px;object-fit:contain;" /></div>
+      <div class="project-content">
+       <h3 class="project-title">Kinetic Typography & Logo Animation</h3>
+       <p class="project-description">Modern text animation, logo reveals, and complete brand motion systems.</p>
+      </div>
+     </div>
+     <div class="project-card">
+      <div class="project-image"><img src="https://res-console.cloudinary.com/dnpgopfh5/thumbnails/v1/image/upload/v1764398946/d2Vic2l0ZS1jb2Rlc19uanVxNGo=/drilldown" style="width:70px;height:70px;object-fit:contain;" /></div>
+      <div class="project-content">
+       <h3 class="project-title">UI Animation & Product Motion Designs & Educational Animations</h3>
+       <p class="project-description">Full-cycle explainer production: script support, storyboard, vector assets, and animation.</p>
+      </div>
+     </div>
+     <div class="project-card">
+      <div class="project-image"><img src="https://res-console.cloudinary.com/dnpgopfh5/thumbnails/v1/image/upload/v1764398946/c29jaWFsLW1lZGlhX2ZwMHIyZg==/drilldown" style="width:70px;height:70px;object-fit:contain;" /></div>
+      <div class="project-content">
+       <h3 class="project-title">Performance Marketing & YouTube Ad Videos</h3>
+       <p class="project-description">High-conversion short ads, product promos, and campaign-focused motion creatives.</p>
+      </div>
+     </div>
+     <div class="project-card">
+      <div class="project-image"><img src="https://res-console.cloudinary.com/dnpgopfh5/thumbnails/v1/image/upload/v1764398945/dmlkZW9fcmMzbGVo/drilldown" style="width:70px;height:70px;object-fit:contain;" /></div>
+      <div class="project-content">
+       <h3 class="project-title">Explainer Video</h3>
+       <p class="project-description">App transitions, micro-interactions, dashboard flows, and product storytelling.</p>
+      </div>
+     </div>
+     <div class="project-card">
+      <div class="project-image"><img src="https://res-console.cloudinary.com/dnpgopfh5/thumbnails/v1/image/upload/v1764398945/YWlfYmh0b2Ft/drilldown" style="width:70px;height:70px;object-fit:contain;" /></div>
+      <div class="project-content">
+       <h3 class="project-title">AI-Powered Creative Video Production</h3>
+       <p class="project-description">AI-assisted storyboards, concept designs, and generative motion workflows.</p>
+      </div>
+     </div>
+    </div>
+   </section>
+   <section class="section" id="more-projects">
+    <h2 class="section-heading">More Projects</h2>
+    <div class="more-projects-cta">
+      <div class="more-projects-cta-inner">
+        <p class="more-projects-cta-tag">Portfolio extension</p>
+        <h3 class="more-projects-cta-title">Open full projects landing page</h3>
+        <p class="more-projects-cta-text">
+          Explore a dedicated page with detailed industry-wise case studies, project breakdowns,
+          and responsibilities for each engagement.
+        </p>
+        <a href="more-projects.html" class="more-projects-cta-button">
+          View All Projects <span class="more-projects-cta-arrow">↗</span>
+        </a>
+      </div>
+    </div>
+   </section>
+   <section class="section" id="showreel">
+    <h2 class="section-heading">Showreel</h2>
+
+    <!-- CLICKABLE YOUTUBE SCREEN WRAPPER -->
+    <div style="max-width: 960px; margin: 0 auto; border-radius: 20px; overflow: hidden; position:relative; cursor:pointer; box-shadow: 0 20px 60px rgba(0,0,0,0.5);" onclick="window.open('https://www.youtube.com/watch?v=MY5RUZFDNlM','_blank')">
+      <div style="position:relative; width:100%; padding-bottom:56.25%;">
+        <iframe 
+          src="https://www.youtube.com/embed/MY5RUZFDNlM?rel=0&showinfo=0&autoplay=0" 
+          title="Showreel"
+          style="position:absolute; top:0; left:0; width:100%; height:100%; border:0; pointer-events:none;"
+          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
+          allowfullscreen>
+        </iframe>
+      </div>
+
+      <!-- CUSTOM PLAY BUTTON OVERLAY -->
+      <div style="position:absolute; top:50%; left:50%; transform:translate(-50%, -50%); z-index:5;">
+        <div style="width:85px; height:85px; background:rgba(0,0,0,0.55); border-radius:50%; display:flex; align-items:center; justify-content:center; backdrop-filter:blur(4px); box-shadow:0 0 25px rgba(255,255,255,0.4);">
+          <span style="font-size:3rem; color:white; margin-left:6px;">▶</span>
+        </div>
+      </div>
+    </div>
+
+  </section>
+
+   <section class="section" id="brands" style="background:#ffffff;">
+    <h2 class="section-heading" id="brandsHeading">Trusted by Leading Brands</h2>
+    <div class="brands-marquee">
+      <div class="brands-track">
+        <!-- Set 1: your 17 real logos -->
+        <div class="brand-logo"><img src="https://res-console.cloudinary.com/dnpgopfh5/thumbnails/v1/image/upload/v1764509989/TG9nb19mbDFxdmY=/drilldown" alt="Brand 1" style="height:60px;width:auto;object-fit:contain;" /></div>
+        <div class="brand-logo"><img src="https://res-console.cloudinary.com/dnpgopfh5/thumbnails/v1/image/upload/v1764509989/bmlzc2FuX2xrbHl4bA==/drilldown" alt="Brand 2" style="height:60px;width:auto;object-fit:contain;" /></div>
+        <div class="brand-logo"><img src="https://res-console.cloudinary.com/dnpgopfh5/thumbnails/v1/image/upload/v1764509993/R1NLX3kwZnQ1MA==/drilldown" alt="Brand 3" style="height:60px;width:auto;object-fit:contain;" /></div>
+        <div class="brand-logo"><img src="https://res-console.cloudinary.com/dnpgopfh5/thumbnails/v1/image/upload/v1764509993/aG9uZGEtc3ZncmVwby1jb21fbHR1c3Vl/drilldown" alt="Brand 4" style="height:60px;width:auto;object-fit:contain;" /></div>
+        <div class="brand-logo"><img src="https://res-console.cloudinary.com/dnpgopfh5/thumbnails/v1/image/upload/v1764509991/aWNvbnM4LXZvbGtzd2FnZW5fb3RzbXQ0/drilldown" alt="Brand 5" style="height:60px;width:auto;object-fit:contain;" /></div>
+        <div class="brand-logo"><img src="https://res-console.cloudinary.com/dnpgopfh5/thumbnails/v1/image/upload/v1764509991/aWNvbnM4LWJ5anVzX2p6MGVrZQ==/drilldown" alt="Brand 6" style="height:60px;width:auto;object-fit:contain;" /></div>
+        <div class="brand-logo"><img src="https://res-console.cloudinary.com/dnpgopfh5/thumbnails/v1/image/upload/v1764509988/VUNCX2FqZHFoYQ==/drilldown" alt="Brand 7" style="height:60px;width:auto;object-fit:contain;" /></div>
+        <div class="brand-logo"><img src="https://res-console.cloudinary.com/dnpgopfh5/thumbnails/v1/image/upload/v1764509989/Tm92YXJ0aXNfcmxka3l0/drilldown" alt="Brand 8" style="height:60px;width:auto;object-fit:contain;" /></div>
+        <div class="brand-logo"><img src="https://res-console.cloudinary.com/dnpgopfh5/thumbnails/v1/image/upload/v1764509991/SWtlYV96b2JlbGY=/drilldown" alt="Brand 9" style="height:60px;width:auto;object-fit:contain;" /></div>
+        <div class="brand-logo"><img src="https://res-console.cloudinary.com/dnpgopfh5/thumbnails/v1/image/upload/v1764509989/bm92by1ub3JkaXNrLWxvZ29_feXN4aHJx/drilldown" alt="Brand 10" style="height:60px;width:auto;object-fit:contain;" /></div>
+        <div class="brand-logo"><img src="https://res-console.cloudinary.com/dnpgopfh5/thumbnails/v1/image/upload/v1764509991/aWNvbnM4LWFjdXJhX2RnYXFwag==/drilldown" alt="Brand 11" style="height:60px;width:auto;object-fit:contain;" /></div>
+        <div class="brand-logo"><img src="https://res-console.cloudinary.com/dnpgopfh5/thumbnails/v1/image/upload/v1764509989/bmV3LWhvbGxhbmRfcWp6a2Nj/drilldown" alt="Brand 12" style="height:60px;width:auto;object-fit:contain;" /></div>
+        <div class="brand-logo"><img src="brand-13.svg" alt="Brand 13" style="height:60px;width:auto;object-fit:contain;" /></div>
+        <div class="brand-logo"><img src="brand-14.svg" alt="Brand 14" style="height:60px;width:auto;object-fit:contain;" /></div>
+        <div class="brand-logo"><img src="brand-15.svg" alt="Brand 15" style="height:60px;width:auto;object-fit:contain;" /></div>
+        <div class="brand-logo"><img src="brand-16.svg" alt="Brand 16" style="height:60px;width:auto;object-fit:contain;" /></div>
+        <div class="brand-logo"><img src="brand-17.svg" alt="Brand 17" style="height:60px;width:auto;object-fit:contain;" /></div>
+
+        <!-- Set 2: duplicate for smooth looping marquee -->
+        <div class="brand-logo"><img src="https://res-console.cloudinary.com/dnpgopfh5/thumbnails/v1/image/upload/v1764509989/TG9nb19mbDFxdmY=/drilldown" alt="Brand 1" style="height:60px;width:auto;object-fit:contain;" /></div>
+        <div class="brand-logo"><img src="https://res-console.cloudinary.com/dnpgopfh5/thumbnails/v1/image/upload/v1764509989/bmlzc2FuX2xrbHl4bA==/drilldown" alt="Brand 2" style="height:60px;width:auto;object-fit:contain;" /></div>
+        <div class="brand-logo"><img src="https://res-console.cloudinary.com/dnpgopfh5/thumbnails/v1/image/upload/v1764509993/R1NLX3kwZnQ1MA==/drilldown" alt="Brand 3" style="height:60px;width:auto;object-fit:contain;" /></div>
+        <div class="brand-logo"><img src="https://res-console.cloudinary.com/dnpgopfh5/thumbnails/v1/image/upload/v1764509993/aG9uZGEtc3ZncmVwby1jb21fbHR1c3Vl/drilldown" alt="Brand 4" style="height:60px;width:auto;object-fit:contain;" /></div>
+        <div class="brand-logo"><img src="https://res-console.cloudinary.com/dnpgopfh5/thumbnails/v1/image/upload/v1764509991/aWNvbnM4LXZvbGtzd2FnZW5fb3RzbXQ0/drilldown" alt="Brand 5" style="height:60px;width:auto;object-fit:contain;" /></div>
+        <div class="brand-logo"><img src="https://res-console.cloudinary.com/dnpgopfh5/thumbnails/v1/image/upload/v1764509991/aWNvbnM4LWJ5anVzX2p6MGVrZQ==/drilldown" alt="Brand 6" style="height:60px;width:auto;object-fit:contain;" /></div>
+        <div class="brand-logo"><img src="https://res-console.cloudinary.com/dnpgopfh5/thumbnails/v1/image/upload/v1764509988/VUNCX2FqZHFoYQ==/drilldown" alt="Brand 7" style="height:60px;width:auto;object-fit:contain;" /></div>
+        <div class="brand-logo"><img src="https://res-console.cloudinary.com/dnpgopfh5/thumbnails/v1/image/upload/v1764509989/Tm92YXJ0aXNfcmxka3l0/drilldown" alt="Brand 8" style="height:60px;width:auto;object-fit:contain;" /></div>
+        <div class="brand-logo"><img src="https://res-console.cloudinary.com/dnpgopfh5/thumbnails/v1/image/upload/v1764509991/SWtlYV96b2JlbGY=/drilldown" alt="Brand 9" style="height:60px;width:auto;object-fit:contain;" /></div>
+        <div class="brand-logo"><img src="https://res-console.cloudinary.com/dnpgopfh5/thumbnails/v1/image/upload/v1764509989/bm92by1ub3JkaXNrLWxvZ29_feXN4aHJx/drilldown" alt="Brand 10" style="height:60px;width:auto;object-fit:contain;" /></div>
+        <div class="brand-logo"><img src="https://res-console.cloudinary.com/dnpgopfh5/thumbnails/v1/image/upload/v1764509991/aWNvbnM4LWFjdXJhX2RnYXFwag==/drilldown" alt="Brand 11" style="height:60px;width:auto;object-fit:contain;" /></div>
+        <div class="brand-logo"><img src="brand-12.svg" alt="Brand 12" style="height:60px;width:auto;object-fit:contain;" /></div>
+        <div class="brand-logo"><img src="brand-13.svg" alt="Brand 13" style="height:60px;width:auto;object-fit:contain;" /></div>
+        <div class="brand-logo"><img src="brand-14.svg" alt="Brand 14" style="height:60px;width:auto;object-fit:contain;" /></div>
+        <div class="brand-logo"><img src="brand-15.svg" alt="Brand 15" style="height:60px;width:auto;object-fit:contain;" /></div>
+        <div class="brand-logo"><img src="brand-16.svg" alt="Brand 16" style="height:60px;width:auto;object-fit:contain;" /></div>
+        <div class="brand-logo"><img src="brand-17.svg" alt="Brand 17" style="height:60px;width:auto;object-fit:contain;" /></div>
+      </div>
+    </div>
+   </section>
+   <section class="section" id="contact">
+    <h2 class="section-heading" id="contactHeading">Get In Touch</h2>
+
+    <div class="contact-email" id="contactEmail" style="display:none;">Dharmandera.pal2@gmail.com</div>
+
+    <div style="max-width:1100px; margin:0 auto; display:grid; grid-template-columns:repeat(4,1fr); gap:1.8rem;">
+
+      <!-- Email Box -->
+      <div style="padding:2rem; border-radius:20px; background:rgba(30,30,40,0.55); border:1px solid rgba(102,126,234,0.3); backdrop-filter:blur(10px); text-align:center;">
+        <div style="font-size:1rem; opacity:0.7; margin-bottom:0.5rem;">Email</div>
+        <div style="font-size:1.15rem; font-weight:600; word-break:break-all;">Dharmandera.pal2@gmail.com</div>
+      </div>
+
+      <!-- Phone Box -->
+      <div style="padding:2rem; border-radius:20px; background:rgba(30,30,40,0.55); border:1px solid rgba(102,126,234,0.3); backdrop-filter:blur(10px); text-align:center;">
+        <div style="font-size:1rem; opacity:0.7; margin-bottom:0.5rem;">Phone</div>
+        <div style="font-size:1.3rem; font-weight:600;">+91 706 047 0202</div>
+      </div>
+
+      <!-- LinkedIn Box -->
+      <div style="padding:2rem; border-radius:20px; background:rgba(30,30,40,0.55); border:1px solid rgba(102,126,234,0.3); backdrop-filter:blur(10px); text-align:center;">
+        <div style="font-size:1rem; opacity:0.7; margin-bottom:0.5rem;">LinkedIn</div>
+        <a href="https://www.linkedin.com/in/dharm0202pal/" target="_blank" style="color:#a5b4fc; font-size:1.1rem; font-weight:600; text-decoration:none;">View Profile ↗</a>
+      </div>
+
+      <!-- Behance Box -->
+      <div style="padding:2rem; border-radius:20px; background:rgba(30,30,40,0.55); border:1px solid rgba(102,126,234,0.3); backdrop-filter:blur(10px); text-align:center;">
+        <div style="font-size:1rem; opacity:0.7; margin-bottom:0.5rem;">Behance</div>
+        <a href="https://www.behance.net/DHARMENDRA0202PAL" target="_blank" style="color:#a5b4fc; font-size:1.1rem; font-weight:600; text-decoration:none;">View Portfolio ↗</a>
+      </div>
+
+    </div>
+
+    <div style="text-align:center; margin-top:2.5rem;">
+      <button class="cta-button" id="contactButton">Send Message</button>
+    </div>
+</section>
+  </div>
+  <script>
+    const defaultConfig = {
+      background_gradient_start: "#667eea",
+      background_gradient_end: "#764ba2",
+      surface_color: "#ffffff",
+      text_color: "#333333",
+      primary_action: "#667eea",
+      secondary_action: "#f8f9fa",
+      font_family: "Inter",
+      font_size: 16,
+      hero_name: "Dharmendra Pal",
+      hero_title: "Senior Motion Graphics Artist",
+      hero_description: "Creating captivating visual stories through motion design for 9+ years",
+      about_heading: "About Me",
+      about_text: "With 9 years of experience in motion graphics, I specialize in bringing brands to life through dynamic animations, compelling visual effects, and seamless storytelling. My work spans broadcast design, commercial advertising, and digital media.",
+      projects_heading: "Featured Work",
+      brands_heading: "Trusted by Leading Brands",
+      contact_heading: "Let's Create Together",
+      contact_email: "contact@motionartist.com",
+      contact_button_text: "Send Message"
+    };
+
+    async function onConfigChange(config) {
+      const baseFontFamily = config.font_family || defaultConfig.font_family;
+      const baseFontSize = config.font_size || defaultConfig.font_size;
+      const backgroundStart = config.background_gradient_start || defaultConfig.background_gradient_start;
+      const backgroundEnd = config.background_gradient_end || defaultConfig.background_gradient_end;
+      const surfaceColor = config.surface_color || defaultConfig.surface_color;
+      const textColor = config.text_color || defaultConfig.text_color;
+      const primaryAction = config.primary_action || defaultConfig.primary_action;
+      const secondaryAction = config.secondary_action || defaultConfig.secondary_action;
+
+      const fontStack = `${baseFontFamily}, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif`;
+
+      document.querySelector('.portfolio-wrapper').style.background = `#0a0a0a`;
+
+      const sections = document.querySelectorAll('.section');
+      sections.forEach((section, index) => {
+        if (index % 2 === 0) {
+          section.style.background = 'rgba(20, 20, 20, 0.5)';
+          section.style.color = textColor;
+        } else {
+          section.style.background = 'rgba(10, 10, 10, 0.5)';
+          section.style.color = textColor;
+        }
+      });
+
+      document.querySelectorAll('.section-heading').forEach(heading => {
+        heading.style.color = primaryAction;
+      });
+
+      document.querySelector('.contact-email').style.color = primaryAction;
+
+      document.querySelectorAll('.cta-button').forEach(button => {
+        button.style.background = `linear-gradient(135deg, ${primaryAction} 0%, ${backgroundEnd} 100%)`;
+        button.style.color = surfaceColor;
+      });
+
+      document.querySelectorAll('.project-image').forEach(image => {
+        image.style.background = `linear-gradient(135deg, ${backgroundStart} 0%, ${backgroundEnd} 100%)`;
+      });
+
+      document.querySelector('.portfolio-wrapper').style.fontFamily = fontStack;
+      document.querySelector('.hero-name').style.fontSize = `${baseFontSize * 2.5}px`;
+      document.querySelector('.hero-title').style.fontSize = `${baseFontSize * 1.25}px`;
+      document.querySelector('.hero-description').style.fontSize = `${baseFontSize * 0.78}px`;
+      document.querySelectorAll('.section-heading').forEach(heading => {
+        heading.style.fontSize = `${baseFontSize * 1.875}px`;
+      });
+      document.querySelector('.about-content').style.fontSize = `${baseFontSize * 0.78}px`;
+      document.querySelectorAll('.cta-button').forEach(button => {
+        button.style.fontSize = `${baseFontSize * 0.7}px`;
+      });
+      document.querySelector('.contact-email').style.fontSize = `${baseFontSize * 0.94}px`;
+
+      document.getElementById('heroName').textContent = config.hero_name || defaultConfig.hero_name;
+      document.getElementById('heroTitle').textContent = config.hero_title || defaultConfig.hero_title;
+      document.getElementById('heroDescription').textContent = config.hero_description || defaultConfig.hero_description;
+      document.getElementById('aboutHeading').textContent = config.about_heading || defaultConfig.about_heading;
+      document.getElementById('aboutText').textContent = config.about_text || defaultConfig.about_text;
+      document.getElementById('projectsHeading').textContent = config.projects_heading || defaultConfig.projects_heading;
+      document.getElementById('brandsHeading').textContent = config.brands_heading || defaultConfig.brands_heading;
+      document.getElementById('contactHeading').textContent = config.contact_heading || defaultConfig.contact_heading;
+      document.getElementById('contactEmail').textContent = config.contact_email || defaultConfig.contact_email;
+      document.getElementById('contactButton').textContent = config.contact_button_text || defaultConfig.contact_button_text;
+    }
+
+    function mapToCapabilities(config) {
+      return {
+        recolorables: [
+          {
+            get: () => config.background_gradient_start || defaultConfig.background_gradient_start,
+            set: (value) => {
+              config.background_gradient_start = value;
+              window.elementSdk.setConfig({ background_gradient_start: value });
+            }
+          },
+          {
+            get: () => config.background_gradient_end || defaultConfig.background_gradient_end,
+            set: (value) => {
+              config.background_gradient_end = value;
+              window.elementSdk.setConfig({ background_gradient_end: value });
+            }
+          },
+          {
+            get: () => config.surface_color || defaultConfig.surface_color,
+            set: (value) => {
+              config.surface_color = value;
+              window.elementSdk.setConfig({ surface_color: value });
+            }
+          },
+          {
+            get: () => config.text_color || defaultConfig.text_color,
+            set: (value) => {
+              config.text_color = value;
+              window.elementSdk.setConfig({ text_color: value });
+            }
+          },
+          {
+            get: () => config.primary_action || defaultConfig.primary_action,
+            set: (value) => {
+              config.primary_action = value;
+              window.elementSdk.setConfig({ primary_action: value });
+            }
+          }
+        ],
+        borderables: [],
+        fontEditable: {
+          get: () => config.font_family || defaultConfig.font_family,
+          set: (value) => {
+            config.font_family = value;
+            window.elementSdk.setConfig({ font_family: value });
+          }
+        },
+        fontSizeable: {
+          get: () => config.font_size || defaultConfig.font_size,
+          set: (value) => {
+            config.font_size = value;
+            window.elementSdk.setConfig({ font_size: value });
+          }
+        }
+      };
+    }
+
+    function mapToEditPanelValues(config) {
+      return new Map([
+        ["hero_name", config.hero_name || defaultConfig.hero_name],
+        ["hero_title", config.hero_title || defaultConfig.hero_title],
+        ["hero_description", config.hero_description || defaultConfig.hero_description],
+        ["about_heading", config.about_heading || defaultConfig.about_heading],
+        ["about_text", config.about_text || defaultConfig.about_text],
+        ["projects_heading", config.projects_heading || defaultConfig.projects_heading],
+        ["brands_heading", config.brands_heading || defaultConfig.brands_heading],
+        ["contact_heading", config.contact_heading || defaultConfig.contact_heading],
+        ["contact_email", config.contact_email || defaultConfig.contact_email],
+        ["contact_button_text", config.contact_button_text || defaultConfig.contact_button_text]
+      ]);
+    }
+
+    if (window.elementSdk) {
+      window.elementSdk.init({
+        defaultConfig,
+        onConfigChange,
+        mapToCapabilities,
+        mapToEditPanelValues
+      });
+    }
+
+    document.getElementById('ctaButton').addEventListener('click', () => {
+      document.getElementById('projects').scrollIntoView({ behavior: 'smooth' });
+    });
+
+    document.getElementById('contactButton').addEventListener('click', () => {
+      const email = window.elementSdk ? (window.elementSdk.config.contact_email || defaultConfig.contact_email) : defaultConfig.contact_email;
+      window.open(`mailto:${email}`, '_blank', 'noopener,noreferrer');
+    });
+
+    document.querySelectorAll('.nav-links a').forEach(link => {
+      link.addEventListener('click', (e) => {
+        e.preventDefault();
+        const targetId = link.getAttribute('href');
+        const targetElement = document.querySelector(targetId);
+        if (targetElement) {
+          targetElement.scrollIntoView({ behavior: 'smooth' });
+        }
+      });
+    });
+
+
+  // --- Background particles in hero section (no mouse interaction) ---
+  (function() {
+    const particleCanvas = document.getElementById('particleCanvas');
+    if (!parti
